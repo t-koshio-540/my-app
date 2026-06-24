@@ -30,8 +30,9 @@ app.get("/", async (req, res) => {
 // ユーザー追加処理
 app.post("/users", async (req, res) => {
   const name = req.body.name;
+  const age = req.body.age ? parseInt(req.body.age) : null; // 文字列を数字に変えるのじゃ
   if (name) {
-    await prisma.user.create({ data: { name } });
+    await prisma.user.create({ data: { name, age } });
   }
   res.redirect("/");
 });
