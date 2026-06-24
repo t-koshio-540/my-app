@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ひつじの名簿</title>
+</head>
+<body>
+  <h1>ユーザー一覧じゃ</h1>
+  <ul>
+    <% users.forEach(user => { %>
+      <li>ID: <%= user.id %> - 名前: <%= user.name %></li>
+    <% }) %>
+  </ul>
+
+  <h2>新しく追加するかの？</h2>
+  <form action="/users" method="post">
+    <input type="text" name="name" placeholder="名前を入力しておくれ" required>
+    <button type="submit">追加する</button>
+  </form>
+</body>
+</html>
